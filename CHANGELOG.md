@@ -1,0 +1,21 @@
+# Changelog
+
+## [1.0.0.0] - 2026-11-26
+
+### Added
+
+- Ternary Bonsai 2.5 27B as the default NInfer model.
+- Engine-compatible PQ2_0 artifacts with full and pruned vocabularies.
+- Conversion provenance, SHA-256 checksums, and pruned-artifact verification.
+- Bonsai 2.5 launchers, agent profile, Claude Code switch, and benchmark entry points.
+
+### Changed
+
+- Default model ID is now `bonsai2.5-27b`.
+- Default artifact is now `artifacts/bonsai2.5-27b-pruned.ninfer`.
+- Repository identity and documentation now target Bonsai 2.5.
+
+### Removed
+
+- Inactive model-specific launchers and stale benchmark records from the repository.
+- Dead links to model-community repositories that have not been created yet.
