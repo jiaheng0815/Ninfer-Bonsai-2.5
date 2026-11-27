@@ -44,15 +44,18 @@ python bench\agent_path_bench.py --effort none --system-chars 90000
 Artifact and executable overrides can be set before running a script:
 
 ```powershell
-$env:NINFER_ARTIFACT = "D:\ai-ninfer\artifacts\bonsai2.5-27b-pruned.ninfer"
-$env:NINFER_SERVE_EXE = "D:\ai-ninfer\build\b1\apps\ninfer-serve.exe"
+$Repo = (Get-Location).Path
+$env:NINFER_ARTIFACT = Join-Path $Repo 'artifacts\bonsai2.5-27b-pruned.ninfer'
+$env:NINFER_SERVE_EXE = Join-Path $Repo 'build\b1\apps\ninfer-serve.exe'
 ```
 
 `bench.py`, `depth_test.py`, and `prefix_test.py` start their own server on
 port 8099. Confirm that port is free first. `bonsai25_bench.py`,
 `effort_bench.py`, `effort_quality.py`, and `agent_path_bench.py` call an
 existing server on port 8080. The `sweep*.sh` helpers target Bash and have not
-been validated as the supported Windows workflow.
+been validated as the supported Windows workflow. They derive the repository
+root from their own location and honor `NINFER_TUNE_LOGDIR`, `NINFER_ARTIFACT`,
+and `NINFER_ORIGINAL_ARTIFACT`.
 
 The full MMLU evaluation lives under [`eval/mmlu/`](../eval/mmlu/). Its current
 summary uses 57 subjects and all 14,042 test questions.

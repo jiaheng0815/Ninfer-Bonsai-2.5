@@ -3,7 +3,7 @@ rem ============================================================
 rem NInfer v1.0.8 (upstream b88c0f6f + fork ports 2026-09-09) -
 rem RTX 4090 (sm_89), vision.
 rem Autocontenido: solo necesita este arbol + MSVC BuildTools +
-rem CUDA 13.3 + Ninja (los tres ya instalados; rutas en el script).
+rem CUDA 13.3 + Ninja (detectados desde el entorno o build_env.cmd).
 rem
 rem Uso:
 rem   build_v1.0.8.bat              -> build en _build_4090new (relativo al arbol)
@@ -15,16 +15,9 @@ set BUILD_DIR=%~1
 if "%BUILD_DIR%"=="" set BUILD_DIR=%~dp0\_build_4090new
 cd /d "%~dp0"
 
-rem --- MSVC vcvars64 (BuildTools primero; fallbacks por si acaso) ---
-call "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvars64.bat" >nul 2>&1
-if errorlevel 1 call "C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars64.bat" >nul 2>&1
-if errorlevel 1 call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat" >nul 2>&1
-if errorlevel 1 call "C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Auxiliary\Build\vcvars64.bat" >nul 2>&1
-echo [cfg] vcvars exit=%errorlevel%
+rem --- MSVC / CUDA / CMake / Ninja ---
+call "%~dp0build_env.cmd"
 if errorlevel 1 exit /b 90
-
-rem --- Ninja (el que trae CMake de BuildTools) ---
-set PATH=C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\Ninja;%PATH%
 
 echo [build] dir=%BUILD_DIR% arch=89
 cmake -B "%BUILD_DIR%" -S . -G Ninja -DCMAKE_CUDA_ARCHITECTURES=89 -DNINFER_ENABLE_AVX2=ON -DNINFER_BUILD_MEDIA_ACQUIRE=ON -DCMAKE_BUILD_TYPE=Release

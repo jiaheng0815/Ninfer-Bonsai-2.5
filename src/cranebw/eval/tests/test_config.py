@@ -76,6 +76,30 @@ class ConfigTest(unittest.TestCase):
                 if old is not None:
                     os.environ["TEST_EVAL_KEY"] = old
 
+    def test_expands_environment_variables_in_config_strings(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            text = BASE.replace(
+                "target: api",
+                "target: api\n        backend_args:\n"
+                "          dataset_args:\n"
+                "            local_path: ${{TEST_DATASET_PATH}}",
+            )
+            path = self.write(text.format(runs_dir=root / "runs"), root)
+            old = os.environ.get("TEST_DATASET_PATH")
+            os.environ["TEST_DATASET_PATH"] = str(root / "dataset")
+            try:
+                config = load_config(path)
+                self.assertEqual(
+                    config.suite("test").jobs[0].backend_args["dataset_args"]["local_path"],
+                    str(root / "dataset"),
+                )
+            finally:
+                if old is None:
+                    os.environ.pop("TEST_DATASET_PATH", None)
+                else:
+                    os.environ["TEST_DATASET_PATH"] = old
+
 
 if __name__ == "__main__":
     unittest.main()

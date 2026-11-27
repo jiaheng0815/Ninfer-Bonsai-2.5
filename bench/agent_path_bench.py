@@ -129,7 +129,7 @@ def main() -> int:
     print(f"system prompt: {len(system):,} chars")
 
     # Turn 1 (cold): forces a full prefill of the system prompt.
-    task = "用 Bash 列出 D:\\ai-ninfer\\artifacts 目录下的文件名，不要做别的。"
+    task = "用 Bash 列出 artifacts 目录下的文件名，不要做别的。"
     msgs = [{"role": "system", "content": system}, {"role": "user", "content": task}]
     r1, w1, _ = call(msgs, args.effort)
     s1 = report("turn1-cold", r1, w1)

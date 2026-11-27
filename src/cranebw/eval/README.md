@@ -44,6 +44,11 @@ The 260K profile uses the exact local 35B tokenizer and leaves more than 2K nati
 for chat framing and its bounded 512-token answer. All profiles use rule scoring and explicitly
 disable thinking so the observable answer is the retrieved needle.
 
+Set `NINFER_NEEDLE_DATASET` to the downloaded corpus root and
+`NINFER_QWEN35_TOKENIZER` to the matching tokenizer directory before loading that
+configuration. String-valued config fields expand environment variables, so no
+machine-specific path needs to be committed.
+
 A target defines the model service:
 
 ```yaml

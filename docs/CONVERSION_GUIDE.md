@@ -31,6 +31,8 @@
 | 四件套验证 | 外部 `tools\verify\`，路径由 `$VERIFY` 指定 |
 
 这些大文件和第三方工具都不在当前源码快照中。
+运行前设置 `NINFER_GGUF`、`NINFER_PACK`、`NINFER_SRC` 和
+`NINFER_VERIFY`；命令只引用这些变量，不包含固定盘符或用户目录。
 
 ## 1. 制品是什么
 
@@ -66,21 +68,21 @@
 ## 3. 打包（两条命令）
 
 ```powershell
-# $REPO 是本仓根目录（示例 D:\ai-ninfer）；$PACK 来自魔搭指南原仓
-# $SRC  用指南原仓时指向引擎树；外部容器库放在哪就指向哪
-$REPO = "D:\ai-ninfer"
-$PACK = "<path-to-guide>\tools\pack.py"
-$SRC  = "<path-to>\ninfer-tools"
+# 从仓库根目录运行；所有外部路径都由环境变量提供
+$REPO = (Get-Location).Path
+$PACK = $env:NINFER_PACK
+$SRC  = $env:NINFER_SRC
+$GGUF = $env:NINFER_GGUF
 $env:NINFER_SRC = $SRC
 
 # ① 只读校验：几何 + 解码 + 往返证明（不写文件）
 python $PACK check `
-  --gguf    E:\models\...\Ternary-Bonsai-2.5-27B-PQ2_0.gguf `
+  --gguf    $GGUF `
   --template "$REPO\models\template\model.ninfer"
 
 # ② 全量打包 Bonsai 2.5
 python $PACK build "$REPO\artifacts\bonsai2.5-27b.ninfer" `
-  --gguf    E:\models\...\Ternary-Bonsai-2.5-27B-PQ2_0.gguf `
+  --gguf    $GGUF `
   --template "$REPO\models\template\model.ninfer"
 ```
 
@@ -103,8 +105,8 @@ RESULT: OK
 > 不含这些脚本，使用前请从指南原仓获取。
 
 ```powershell
-$REPO   = "D:\ai-ninfer"
-$VERIFY = "<path-to-guide>\tools\verify"
+$REPO   = (Get-Location).Path
+$VERIFY = $env:NINFER_VERIFY
 $ART    = "$REPO\artifacts\bonsai2.5-27b.ninfer"
 
 # ① 载荷布局：row-split 三平面 vs 交错块（分布指纹）

@@ -3,6 +3,7 @@
 """MMLU 提示写法对比：在 24 道题（含数学/理科重推导的科目）上比较哪种写法能让模型
 在规定预算内把答案字母吐出来、并且准确率更高。"""
 import json
+from pathlib import Path
 import re
 import sys
 import time
@@ -11,7 +12,7 @@ from collections import defaultdict
 
 import pandas as pd
 
-HERE = r"D:\ai-ninfer\eval\mmlu"
+HERE = Path(__file__).resolve().parent
 BASE = "http://127.0.0.1:8080/v1/chat/completions"
 LETTERS = "ABCD"
 
@@ -64,8 +65,8 @@ def parse(t):
 
 
 def main():
-    dev = pd.read_parquet(f"{HERE}/dev.parquet")
-    test = pd.read_parquet(f"{HERE}/test.parquet")
+    dev = pd.read_parquet(HERE / "dev.parquet")
+    test = pd.read_parquet(HERE / "test.parquet")
     # 12 个科目 × 2 题：数学/理科偏推导 + 文科
     subs = ["abstract_algebra", "college_mathematics", "college_physics", "conceptual_physics",
             "high_school_physics", "machine_learning", "college_chemistry", "econometrics",

@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 # 第二轮：固定最佳 chunk，扫描 draft-tokens / lm-head-draft / vision
 set -u
-cd /d/ai-ninfer/logs/tune
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/sweep_common.sh"
 CHUNK="${1:-16384}"
 BASE="--host-kv-mib 0 --host-state-slots 0 --device-state-slots 1 --max-private-continuations 1 --max-shared-prefixes 0"
 
 run () {  # label, extra args
   local label="$1"; shift
   echo "=========== $label ==========="
-  python bench.py --label "$label" --prefill-tokens 12288 "$@" > "$label.out" 2>&1
+  python "$ROOT/bench/bench.py" --label "$label" --prefill-tokens 12288 "$@" > "$label.out" 2>&1
   python - "$label" <<'PY'
 import json,sys
 label=sys.argv[1]

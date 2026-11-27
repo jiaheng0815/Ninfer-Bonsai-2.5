@@ -65,8 +65,9 @@
 engine\build_windows.bat   # 改了 C++ 源码后重编（vcvars64 + ninja -C build\b1）
 ```
 
-脚本自动把仓库根目录解析为 `%~dp0..`；工具链默认值是本机路径，克隆到别处时用环境变量
-`VCVARS` / `CUDA_PATH` / `CMAKE_BIN` 覆盖即可。
+脚本自动把仓库根目录解析为 `%~dp0..`。构建脚本会通过 `vswhere.exe` 和当前 `PATH`
+自动发现 Visual Studio、CUDA、CMake 与 Ninja；也支持用 `VCVARS`、`CUDA_PATH`、
+`CUDA_HOME` 显式覆盖。
 
 产物在 `build\b1\apps\`，不会随 Git 提交。加入用户级 PATH 后可直接调用：
 

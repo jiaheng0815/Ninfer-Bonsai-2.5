@@ -1,15 +1,18 @@
-﻿# MMLU 评测看门狗：跑完 -> 生成报告 -> 延时关机。
+# MMLU 评测看门狗：跑完 -> 生成报告 -> 延时关机。
 # 不依赖 WMI，也不打开结果文件（只读元数据），避免和评测进程抢文件锁。
 # 防睡眠用 SetThreadExecutionState（进程退出即失效，不改系统电源设置）。
 param(
     [string]$Deadline = '2026-10-10 04:15',
-    [string]$WorkDir  = 'D:\ai-ninfer\eval\mmlu',
+    [string]$WorkDir  = '',
     [int]$StallMinutes = 10,
     [int]$GraceSeconds = 120,
     [int]$PollSeconds = 30
 )
 
 $ErrorActionPreference = 'Continue'
+if (-not $WorkDir) {
+    $WorkDir = $PSScriptRoot
+}
 $log = Join-Path $WorkDir 'shutdown_watch.log'
 $res = Join-Path $WorkDir 'full.jsonl'
 $sum = Join-Path $WorkDir 'summary.json'

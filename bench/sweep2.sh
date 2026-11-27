@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 # 第二轮：chunk 细化 + 解码参数（draft-tokens / lm-head-draft）+ 制品 A/B
 set -u
-cd /d/ai-ninfer/logs/tune
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/sweep_common.sh"
 BASE="--host-kv-mib 0 --host-state-slots 0 --device-state-slots 1 --max-private-continuations 1 --max-shared-prefixes 0"
 
 run () {
   local label="$1"; shift
   echo "=========== $label ==========="
-  python bench.py --label "$label" --prefill-tokens 12288 "$@" > "$label.out" 2>&1 || true
-  python analyze.py | grep -E "^$label|^label" || true
+  python "$ROOT/bench/bench.py" --label "$label" --prefill-tokens 12288 "$@" > "$label.out" 2>&1 || true
+  python "$ROOT/bench/analyze.py" | grep -E "^$label|^label" || true
 }
 
 # C. chunk 细化（找出"够用且安全"的上限）
@@ -26,4 +26,4 @@ run "no-lmhead" --spec mtp --draft-tokens 3 --vision --prefill-chunk 8192 $BASE
 run "novision-8192" --spec mtp --draft-tokens 3 --lm-head-draft --prefill-chunk 8192 $BASE
 run "novision-16384" --spec mtp --draft-tokens 3 --lm-head-draft --prefill-chunk 16384 $BASE
 echo "=========== DONE ==========="
-python analyze.py
+python "$ROOT/bench/analyze.py"

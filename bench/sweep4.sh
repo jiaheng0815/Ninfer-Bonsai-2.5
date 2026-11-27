@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 # 第四轮：确定性解码 A/B（greedy）+ chunk 归因 + 复现性 + 前缀缓存
 set -u
-cd /d/ai-ninfer/logs/tune
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/sweep_common.sh"
 BASE="--host-kv-mib 0 --host-state-slots 0 --device-state-slots 1 --max-private-continuations 1 --max-shared-prefixes 0"
 
 run () {
   local label="$1"; shift
   echo "=========== $label ==========="
-  python bench.py --label "$label" --prefill-tokens 4096 "$@" > "$label.out" 2>&1 || true
-  python analyze.py | grep -E "^$label|^label" || true
+  python "$ROOT/bench/bench.py" --label "$label" --prefill-tokens 4096 "$@" > "$label.out" 2>&1 || true
+  python "$ROOT/bench/analyze.py" | grep -E "^$label|^label" || true
   python - "$label" <<'PY'
 import json,sys
 sys.path.insert(0,'.')

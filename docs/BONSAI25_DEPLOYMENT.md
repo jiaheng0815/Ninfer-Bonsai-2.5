@@ -39,7 +39,10 @@ clone.
 ## 1. Download and verify
 
 ```powershell
-$env:GGUF = "E:\models\prism-ml\Ternary-Bonsai-2.5-27B-GGUF\Ternary-Bonsai-2.5-27B-PQ2_0.gguf"
+if (-not $env:NINFER_GGUF) {
+  throw 'Set NINFER_GGUF to a writable path for Ternary-Bonsai-2.5-27B-PQ2_0.gguf'
+}
+$env:GGUF = $env:NINFER_GGUF
 
 python conversion\parallel_dl.py `
   --url "https://hf-mirror.com/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/resolve/main/Ternary-Bonsai-2.5-27B-PQ2_0.gguf?download=true" `

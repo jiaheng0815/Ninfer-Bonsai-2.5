@@ -12,6 +12,12 @@
 - Added the full MMLU result to the benchmark summary and separated measured
   evidence from claims that still need a rerun.
 
+### Changed
+
+- Removed machine-specific drive letters and user-home paths from scripts,
+  examples, evaluation configs, and vendored build helpers. Paths now derive
+  from the repository, explicit arguments, or named environment variables.
+
 ## [1.0.0.0] - 2026-11-26
 
 ### Added

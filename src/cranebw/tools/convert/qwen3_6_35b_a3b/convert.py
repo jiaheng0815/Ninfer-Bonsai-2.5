@@ -3,8 +3,8 @@
 Canonical invocation::
 
     python -m tools.convert.qwen3_6_35b_a3b.convert \
-      --model /home/neroued/models/llm/qwen/Qwen3.6-35B-A3B/base-hf-bf16 \
-      --dflash-model /home/neroued/models/llm/qwen/Qwen3.6-35B-A3B/dflash-bf16 \
+      --model "$QWEN35_MODEL_DIR" \
+      --dflash-model "$QWEN35_DFLASH_DIR" \
       --out out/qwen3_6_35b_a3b.ninfer
 
 The target deliberately reuses the measured 27B ranking because both checkpoints
@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 from dataclasses import dataclass
 import json
+import os
 from pathlib import Path
 import time
 from typing import Mapping, Sequence
@@ -34,11 +35,6 @@ from . import draft_head, inventory, recipe
 
 RECIPE_ID = "qwen3_6_35b_a3b-v2"
 ENCODER_PROFILE = "MAXABS_F16_RECIP_RNE_V1"
-GGUF_EVIDENCE_PATH = Path(
-    "/home/neroued/models/llm/qwen/Qwen3.6-35B-A3B/"
-    "gguf-ud-q4_k_m/Qwen3.6-35B-A3B-UD-Q4_K_M.gguf"
-)
-
 _ROOT_CONFIG = {
     "architectures": ["Qwen3_5MoeForConditionalGeneration"],
     "model_type": "qwen3_5_moe",
@@ -484,7 +480,10 @@ def build_conversion_report(
         "ranking_source_target": draft_head.RANKING_SOURCE_TARGET,
         "shared_semantic_vocabulary": True,
     }
-    report["source"]["gguf_evidence_path"] = str(GGUF_EVIDENCE_PATH)
+    gguf_evidence = os.environ.get("NINFER_QWEN35_GGUF")
+    report["source"]["gguf_evidence_path"] = (
+        str(Path(gguf_evidence).expanduser().resolve()) if gguf_evidence else None
+    )
     report["quantization"] = {
         "encoder_profile": ENCODER_PROFILE,
         "component_tensor_bytes": {

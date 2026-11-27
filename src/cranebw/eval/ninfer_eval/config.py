@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
+import re
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any, Mapping
@@ -11,6 +13,38 @@ import yaml
 
 class ConfigError(ValueError):
     """Raised when the user-facing evaluation configuration is invalid."""
+
+
+_ENV_REF = re.compile(
+    r"\$(?:\{(?P<braced>[A-Za-z_][A-Za-z0-9_]*)\}|(?P<plain>[A-Za-z_][A-Za-z0-9_]*))"
+)
+
+
+def _expand_environment(value: Any, key: str | None = None) -> Any:
+    if isinstance(value, str):
+        if key is None or not (key.endswith("path") or key.endswith("dir")):
+            return value
+        missing = sorted(
+            {
+                match.group("braced") or match.group("plain")
+                for match in _ENV_REF.finditer(value)
+                if not os.environ.get(match.group("braced") or match.group("plain"))
+            }
+        )
+        if missing:
+            raise ConfigError(
+                "configuration references unset environment variable(s): "
+                + ", ".join(missing)
+            )
+        return os.path.expandvars(os.path.expanduser(value))
+    if isinstance(value, list):
+        return [_expand_environment(item, key) for item in value]
+    if isinstance(value, dict):
+        return {
+            item_key: _expand_environment(item, item_key)
+            for item_key, item in value.items()
+        }
+    return value
 
 
 def _mapping(value: Any, where: str) -> dict[str, Any]:
@@ -408,7 +442,7 @@ def load_config(path: str | Path) -> AppConfig:
         raise ConfigError(f"configuration file not found: {source}") from exc
     except yaml.YAMLError as exc:
         raise ConfigError(f"invalid YAML in {source}: {exc}") from exc
-    data = _mapping(raw, "configuration")
+    data = _mapping(_expand_environment(raw), "configuration")
     _reject_unknown(
         data, {"schema_version", "targets", "suites", "runtime"}, "configuration"
     )

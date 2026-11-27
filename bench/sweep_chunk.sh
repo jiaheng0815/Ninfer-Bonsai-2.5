@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # prefill-chunk 扫描：固定其余参数，只改 --prefill-chunk
 set -u
-cd /d/ai-ninfer/logs/tune
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/sweep_common.sh"
 COMMON="--spec mtp --draft-tokens 3 --lm-head-draft --host-kv-mib 0 --host-state-slots 0 \
 --device-state-slots 1 --max-private-continuations 1 --max-shared-prefixes 0 --vision"
 for C in 1024 2048 4096 7168 16384 32768; do
   echo "=========== chunk=$C ==========="
-  python bench.py --label "chunk-$C" --prefill-tokens 16384 $COMMON --prefill-chunk $C > "chunk-$C.out" 2>&1
+  python "$ROOT/bench/bench.py" --label "chunk-$C" --prefill-tokens 16384 $COMMON --prefill-chunk $C > "chunk-$C.out" 2>&1
   python - "$C" <<'PY'
 import json,sys
 c=sys.argv[1]

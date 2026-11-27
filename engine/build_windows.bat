@@ -2,16 +2,11 @@
 setlocal enabledelayedexpansion
 rem Rebuild the engine (only needed after changing C++ sources).
 rem Toolchain: VS Build Tools 2022 (MSVC 14.51) + CUDA 13.3 + Ninja.
-rem The defaults below are this machine's paths; override VCVARS / CUDA_PATH /
-rem CMAKE_BIN (environment variables) when building elsewhere.
+rem Toolchain discovery uses vcvars environment or VCVARS / CUDA_PATH overrides.
 set "ROOT=%~dp0.."
-if not defined VCVARS    set "VCVARS=F:\VSBuildTools2022\VC\Auxiliary\Build\vcvars64.bat"
-if not defined CUDA_PATH set "CUDA_PATH=C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.3"
-if not defined CMAKE_BIN set "CMAKE_BIN=E:\cmake\bin"
-
-call "%VCVARS%" >nul
+call "%ROOT%\src\cranebw\build_env.cmd"
+if errorlevel 1 exit /b 1
 set "VSLANG=1033"
-set "PATH=%PATH%;%CMAKE_BIN%;E:\python\Scripts"
 
 cmake -S "%ROOT%\src\cranebw" -B "%ROOT%\build\b1" -G Ninja ^
   -DCMAKE_BUILD_TYPE=Release ^
@@ -19,7 +14,11 @@ cmake -S "%ROOT%\src\cranebw" -B "%ROOT%\build\b1" -G Ninja ^
   -DCMAKE_CUDA_COMPILER="%CUDA_PATH%/bin/nvcc.exe" ^
   -DNINFER_BUILD_APPS=ON ^
   -DNINFER_BUILD_BENCHMARKS=OFF
-if errorlevel 1 ( echo CONFIGURE FAILED & pause & exit /b 1 )
+if errorlevel 1 (
+  echo CONFIGURE FAILED
+  if not defined NINFER_NO_PAUSE pause
+  exit /b 1
+)
 
 set "PREV="
 for /L %%R in (1,1,40) do (
@@ -31,4 +30,4 @@ for /L %%R in (1,1,40) do (
   set "PREV=!RC!"
 )
 :done
-pause
+if not defined NINFER_NO_PAUSE pause

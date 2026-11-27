@@ -53,14 +53,25 @@ are in [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
 | Source build | Visual Studio 2022 Build Tools, CUDA 13.3, CMake, Ninja |
 | Python | 3.10+ and [conversion/requirements.txt](conversion/requirements.txt) |
 
+External files are supplied through environment variables rather than
+machine-specific paths:
+
+| Variable | Purpose |
+|---|---|
+| `NINFER_GGUF` | Ternary Bonsai 2.5 PQ2_0 GGUF input |
+| `NINFER_PACK` | External `pack.py` path |
+| `NINFER_SRC` | Optional external artifact-container library directory |
+| `NINFER_VERIFY` | Optional external four-part verification script directory |
+| `NINFER_ARTIFACT` | Optional benchmark artifact override |
+| `NINFER_SERVE_EXE` | Optional benchmark executable override |
+
 ## Quick start
 
 ### Existing verified checkout
 
 ```powershell
-$Repo = 'D:\ai-ninfer'
-Set-Location $Repo
-
+# Run from the repository root.
+$Repo = (Get-Location).Path
 launch\launch_windows.bat
 ```
 
@@ -147,9 +158,13 @@ python -m pip install -r conversion\requirements.txt
 Download the official PQ2_0 GGUF:
 
 ```powershell
+if (-not $env:NINFER_GGUF) {
+  throw 'Set NINFER_GGUF to a writable path for Ternary-Bonsai-2.5-27B-PQ2_0.gguf'
+}
+
 python conversion\parallel_dl.py `
   --url "https://hf-mirror.com/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/resolve/main/Ternary-Bonsai-2.5-27B-PQ2_0.gguf?download=true" `
-  --out "E:\models\prism-ml\Ternary-Bonsai-2.5-27B-GGUF\Ternary-Bonsai-2.5-27B-PQ2_0.gguf" `
+  --out $env:NINFER_GGUF `
   --size 7253354848 `
   --sha256 103a11c94324029d8bae3f8152f30bba414730064cfb77438f8589db72e1aa85 `
   --conn 12 --chunk-mb 32
@@ -159,7 +174,7 @@ Validate and build the engine-compatible artifact. `$Pack` points to the
 external `pack.py`; it is not present in a fresh clone:
 
 ```powershell
-$Gguf = "E:\models\prism-ml\Ternary-Bonsai-2.5-27B-GGUF\Ternary-Bonsai-2.5-27B-PQ2_0.gguf"
+$Gguf = $env:NINFER_GGUF
 $Pack = "<path-to-guide>\tools\pack.py"
 $Template = "models\template\model.ninfer"
 

@@ -41,8 +41,11 @@ repository. Supply them locally before running the build commands.
 ## Build
 
 ```powershell
-$env:REPO = "D:\ai-ninfer"
-$env:GGUF = "E:\models\prism-ml\Ternary-Bonsai-2.5-27B-GGUF\Ternary-Bonsai-2.5-27B-PQ2_0.gguf"
+$env:REPO = (Get-Location).Path
+if (-not $env:NINFER_GGUF) {
+  throw 'Set NINFER_GGUF to the Ternary Bonsai 2.5 PQ2_0 GGUF file'
+}
+$env:GGUF = $env:NINFER_GGUF
 
 python "$env:REPO\guide\tools\pack.py" check `
   --gguf "$env:GGUF" `

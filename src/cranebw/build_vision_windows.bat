@@ -22,7 +22,7 @@ if not exist ffmpeg (
 
 echo.
 echo [3/4] Setting up MSVC environment...
-call "C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars64.bat" 2>nul || call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat" 2>nul || call "C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Auxiliary\Build\vcvars64.bat" 2>nul || call "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvars64.bat" 2>nul || echo Please open x64 Native Tools Command Prompt manually!
+call "%~dp0build_env.cmd" || exit /b 1
 
 echo.
 echo [4/4] Compiling NInfer with Vision Support (-DNINFER_BUILD_MEDIA_ACQUIRE=ON)...
@@ -45,4 +45,4 @@ echo ========================================================
 echo Vision Build Complete!
 echo Executable is located at: build_vision\apps\ninfer-serve-vision.exe
 echo ========================================================
-pause
+if not defined NINFER_NO_PAUSE pause

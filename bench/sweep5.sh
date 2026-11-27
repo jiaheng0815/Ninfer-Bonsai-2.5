@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # 第五轮：greedy 下 K=2/K=3 各跑 3 次（确定性，可比）+ 前缀缓存验证
 set -u
-cd /d/ai-ninfer/logs/tune
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/sweep_common.sh"
 BASE="--host-kv-mib 0 --host-state-slots 0 --device-state-slots 1 --max-private-continuations 1 --max-shared-prefixes 0"
 
 dec () {  # label
@@ -20,15 +20,15 @@ for n in r2 r3; do
   for k in 2 3; do
     label="gk${k}-${n}"
     echo "=========== $label ==========="
-    python bench.py --label "$label" --prefill-tokens 1024 --greedy --spec mtp --draft-tokens $k \
+    python "$ROOT/bench/bench.py" --label "$label" --prefill-tokens 1024 --greedy --spec mtp --draft-tokens $k \
       --lm-head-draft --vision --prefill-chunk 8192 $BASE > "$label.out" 2>&1 || true
     dec "$label"
   done
 done
 
 echo "=========== 前缀缓存 + 最终配置 ==========="
-python prefix_test.py --label prefix-final --greedy --spec mtp --draft-tokens 3 --lm-head-draft \
+python "$ROOT/bench/prefix_test.py" --label prefix-final --greedy --spec mtp --draft-tokens 3 --lm-head-draft \
   --vision --prefill-chunk 8192 --kv-capacity 262144 --max-context 262144 --max-concurrency 1 \
   --kv-dtype nvfp4 $BASE
 echo "=========== DONE ==========="
-python analyze.py
+python "$ROOT/bench/analyze.py"

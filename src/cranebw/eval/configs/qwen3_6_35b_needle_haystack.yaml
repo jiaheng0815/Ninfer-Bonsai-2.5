@@ -1,4 +1,5 @@
 schema_version: 1
+# Set NINFER_NEEDLE_DATASET and NINFER_QWEN35_TOKENIZER before loading this config.
 
 targets:
   qwen35_api:
@@ -30,7 +31,7 @@ suites:
           subset_list: [english]
           judge_strategy: rule
           dataset_args:
-            local_path: /home/neroued/.cache/modelscope/datasets/AI-ModelScope--Needle-in-a-Haystack-Corpus/snapshots/master
+            local_path: ${NINFER_NEEDLE_DATASET}
             extra_params:
               context_lengths_min: 8192
               context_lengths_max: 8192
@@ -38,7 +39,7 @@ suites:
               document_depth_percent_min: 50
               document_depth_percent_max: 50
               document_depth_percent_intervals: 1
-              tokenizer_path: /home/neroued/models/llm/qwen/Qwen3.6-35B-A3B/base-hf-bf16
+              tokenizer_path: ${NINFER_QWEN35_TOKENIZER}
               show_score: true
 
   standard:
@@ -53,7 +54,7 @@ suites:
           subset_list: [english, chinese]
           judge_strategy: rule
           dataset_args:
-            local_path: /home/neroued/.cache/modelscope/datasets/AI-ModelScope--Needle-in-a-Haystack-Corpus/snapshots/master
+            local_path: ${NINFER_NEEDLE_DATASET}
             extra_params:
               context_lengths_min: 1000
               context_lengths_max: 32000
@@ -61,7 +62,7 @@ suites:
               document_depth_percent_min: 0
               document_depth_percent_max: 100
               document_depth_percent_intervals: 10
-              tokenizer_path: /home/neroued/models/llm/qwen/Qwen3.6-35B-A3B/base-hf-bf16
+              tokenizer_path: ${NINFER_QWEN35_TOKENIZER}
               show_score: true
 
   native_long:
@@ -76,7 +77,7 @@ suites:
           subset_list: [english, chinese]
           judge_strategy: rule
           dataset_args:
-            local_path: /home/neroued/.cache/modelscope/datasets/AI-ModelScope--Needle-in-a-Haystack-Corpus/snapshots/master
+            local_path: ${NINFER_NEEDLE_DATASET}
             extra_params:
               context_lengths_min: 65536
               context_lengths_max: 65536
@@ -84,7 +85,7 @@ suites:
               document_depth_percent_min: 0
               document_depth_percent_max: 100
               document_depth_percent_intervals: 11
-              tokenizer_path: /home/neroued/models/llm/qwen/Qwen3.6-35B-A3B/base-hf-bf16
+              tokenizer_path: ${NINFER_QWEN35_TOKENIZER}
               show_score: true
 
       - id: needle_haystack_128k
@@ -97,7 +98,7 @@ suites:
           subset_list: [english, chinese]
           judge_strategy: rule
           dataset_args:
-            local_path: /home/neroued/.cache/modelscope/datasets/AI-ModelScope--Needle-in-a-Haystack-Corpus/snapshots/master
+            local_path: ${NINFER_NEEDLE_DATASET}
             extra_params:
               context_lengths_min: 131072
               context_lengths_max: 131072
@@ -105,7 +106,7 @@ suites:
               document_depth_percent_min: 0
               document_depth_percent_max: 100
               document_depth_percent_intervals: 11
-              tokenizer_path: /home/neroued/models/llm/qwen/Qwen3.6-35B-A3B/base-hf-bf16
+              tokenizer_path: ${NINFER_QWEN35_TOKENIZER}
               show_score: true
 
       - id: needle_haystack_260k
@@ -118,7 +119,7 @@ suites:
           subset_list: [english, chinese]
           judge_strategy: rule
           dataset_args:
-            local_path: /home/neroued/.cache/modelscope/datasets/AI-ModelScope--Needle-in-a-Haystack-Corpus/snapshots/master
+            local_path: ${NINFER_NEEDLE_DATASET}
             extra_params:
               context_lengths_min: 260000
               context_lengths_max: 260000
@@ -126,7 +127,7 @@ suites:
               document_depth_percent_min: 0
               document_depth_percent_max: 100
               document_depth_percent_intervals: 11
-              tokenizer_path: /home/neroued/models/llm/qwen/Qwen3.6-35B-A3B/base-hf-bf16
+              tokenizer_path: ${NINFER_QWEN35_TOKENIZER}
               show_score: true
 
 runtime:

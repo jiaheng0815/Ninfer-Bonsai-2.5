@@ -6,12 +6,14 @@ end-to-end Claude Code measurements.
 from __future__ import annotations
 
 import json
+from pathlib import Path
 import subprocess
 import sys
 import time
 import urllib.request
 
 sys.stdout.reconfigure(encoding="utf-8")
+ROOT = Path(__file__).resolve().parent.parent
 BASE = "http://127.0.0.1:8080/v1/messages"
 HEADERS = {
     "Content-Type": "application/json",
@@ -51,7 +53,7 @@ def summarize(tag: str, resp: dict, wall: float) -> None:
 
 
 def main() -> int:
-    task = ("用 Bash 工具执行命令 `dir /b D:\\ai-ninfer\\artifacts`，"
+    task = ("用 Bash 工具执行命令 `dir /b artifacts`，"
             "然后告诉我该目录下有哪些文件。")
     print("=== TURN 1 (user -> model: expect tool_use) ===")
     messages = [{"role": "user", "content": task}]
@@ -68,7 +70,7 @@ def main() -> int:
 
     print("=== TOOL EXECUTION (the client side, like Claude Code does) ===")
     t0 = time.perf_counter()
-    proc = subprocess.run(["cmd", "/c", cmd], capture_output=True, text=True)
+    proc = subprocess.run(["cmd", "/c", cmd], cwd=ROOT, capture_output=True, text=True)
     tool_ms = (time.perf_counter() - t0) * 1000
     tool_out = (proc.stdout or proc.stderr or "").strip()
     print(f"   tool wall {tool_ms:.0f} ms | output: {tool_out[:200]!r}")
