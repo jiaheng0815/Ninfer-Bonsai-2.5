@@ -8,6 +8,11 @@
 >
 > **This repository is a derivative work. It is not upstream NINFER.** Everything below the
 > horizontal rule is the upstream README, unchanged.
+>
+> **Product integration note:** this directory is the vendored engine source. The supported
+> Bonsai 2.5 model ID, artifact path, 262k launch profile, and current measurements are defined by
+> the top-level [project README](../../README.md) and [deployment guide](../../docs/BONSAI25_DEPLOYMENT.md).
+> Performance figures below describe the upstream Ada baseline, not the RTX 5060 Ti Blackwell build.
 
 ---
 

@@ -3,6 +3,12 @@
 This document records the conversion and validation path used for the default
 NInfer v2 artifact in this repository.
 
+Documentation reviewed: **2026-11-27**.
+
+The current source snapshot is source-only. This repository does not track the GGUF,
+the `.ninfer` artifacts, `models/template/model.ninfer`, `build/`, or the local
+`guide/` packer.
+
 ## Target
 
 | Item | Value |
@@ -14,6 +20,21 @@ NInfer v2 artifact in this repository.
 | Quantization | PQ2_0 |
 | Context | 262,144 tokens |
 | Default model ID | `bonsai2.5-27b` |
+
+## Prerequisites
+
+Complete these prerequisites once before starting the conversion:
+
+1. Install Python 3.10+ and run
+   `python -m pip install -r conversion\requirements.txt`.
+2. Build the patched engine with `engine\build_windows.bat`.
+3. Obtain a compatible `groupwise-int` template and place it at
+   `models\template\model.ninfer`.
+4. Obtain the external packer from the ModelScope guide and record its path as
+   `$Pack`.
+
+The local `guide/` directory is ignored by Git and is not part of a fresh
+clone.
 
 ## 1. Download and verify
 
@@ -30,12 +51,19 @@ python conversion\parallel_dl.py `
 
 The recorded download completed with the expected SHA-256.
 
+Set the reusable paths for the remaining steps:
+
+```powershell
+$Pack = "<path-to-guide>\tools\pack.py"
+$Template = "models\template\model.ninfer"
+```
+
 ## 2. Validate the GGUF
 
 ```powershell
-python guide\tools\pack.py check `
+python $Pack check `
   --gguf $env:GGUF `
-  --template models\template\model.ninfer
+  --template $Template
 ```
 
 The check covered all eight ternary `(shape, geometry)` combinations and six
@@ -45,9 +73,9 @@ equality, finite positive scales, and plausible zero density.
 ## 3. Build the full artifact
 
 ```powershell
-python guide\tools\pack.py build artifacts\bonsai2.5-27b.ninfer `
+python $Pack build artifacts\bonsai2.5-27b.ninfer `
   --gguf $env:GGUF `
-  --template models\template\model.ninfer
+  --template $Template
 ```
 
 Result:
@@ -114,7 +142,7 @@ Observed startup:
 weights ready      4.1 s
 engine ready       8.5 s
 KV                 262,144 tokens / nvfp4
-free VRAM          447.4 MiB
+free VRAM          447.4 to 490.6 MiB across recorded runs
 model              bonsai2.5-27b
 ```
 
@@ -131,3 +159,17 @@ Smoke request:
 ```
 
 Response: `81`, finish reason `stop`, 63.5 decode tok/s, MTP 3/3 accepted.
+
+## 7. Run the release checks
+
+With the service still running:
+
+```powershell
+pwsh -File tests\e2e-structured.ps1
+pwsh -File tests\e2e-strict-tool.ps1
+python conversion\verify\check_pruned_serving.py --model bonsai2.5-27b
+```
+
+The full MMLU result is recorded in
+[`eval/mmlu/MMLU报告.md`](../eval/mmlu/MMLU报告.md). Current benchmark and
+long-context evidence is summarized in [BENCHMARKS.md](BENCHMARKS.md).

@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+### Documentation
+
+- Documented the source-only release boundary: model weights, artifacts,
+  templates, ignored build outputs, and the local packer are not in Git.
+- Added a complete documentation index and aligned every project guide with
+  model ID `bonsai2.5-27b`, artifact hashes, launcher paths, and current
+  troubleshooting behavior.
+- Added the full MMLU result to the benchmark summary and separated measured
+  evidence from claims that still need a rerun.
+
 ## [1.0.0.0] - 2026-11-26
 
 ### Added

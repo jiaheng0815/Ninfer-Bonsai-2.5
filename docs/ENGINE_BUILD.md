@@ -6,8 +6,10 @@
 > 参照物：魔搭指南 **`shensanshu/ninfer-ada-ternary`**（目标卡 RTX 4080 SUPER / Ada `sm_89` / 32 GB）。
 > 本机是 Blackwell + 16 GB，因此**引擎树、编译架构、SM 计数**三处做了适配，其余严格按指南走。
 >
-> 源码已在 [GitHub](https://github.com/jiaheng0815/Ninfer-Bonsai-2.5) 与
-> （引擎 exe + DLL 已内置）。文档最后校对：2026年10月17日。
+> 源码镜像在 [GitHub](https://github.com/jiaheng0815/Ninfer-Bonsai-2.5)，
+> 本仓也带完整源码树。当前快照只含源码与文档；exe / DLL / `build/` 都是
+> 本地构建产物，不入库，也没有随本版本发布的完整包。
+> 文档最后校对：**2026年11月27日**。
 
 ---
 
@@ -66,7 +68,7 @@ engine\build_windows.bat   # 改了 C++ 源码后重编（vcvars64 + ninja -C bu
 脚本自动把仓库根目录解析为 `%~dp0..`；工具链默认值是本机路径，克隆到别处时用环境变量
 `VCVARS` / `CUDA_PATH` / `CMAKE_BIN` 覆盖即可。
 
-产物在 `build\b1\apps\`，已加入用户级 PATH：
+产物在 `build\b1\apps\`，不会随 Git 提交。加入用户级 PATH 后可直接调用：
 
 | exe | 用途 |
 |---|---|
@@ -98,7 +100,9 @@ engine\build_windows.bat   # 改了 C++ 源码后重编（vcvars64 + ninja -C bu
 的官方 `tokenizer.json` **逐字节相同**（SHA256 `0997f410…229b9f3`）。
 
 打包流程与四件套验证的判据见 [CONVERSION_GUIDE.md](CONVERSION_GUIDE.md)；
-验收数据（PPL / MMLU / 长上下文 / 视觉）见 [BENCHMARKS.md](BENCHMARKS.md)。
+当前已有 MMLU 全量与 131k 长上下文数据，启动与烟测结果也已归档；
+PPL、144,975 token 召回和视觉质量还需要针对当前制品哈希重跑。
+见 [BENCHMARKS.md](BENCHMARKS.md)。
 
 ## 7. 排错
 

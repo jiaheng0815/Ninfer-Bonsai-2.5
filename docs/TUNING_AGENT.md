@@ -4,6 +4,7 @@
 > 机器：RTX 5060 Ti 16 GB + 32 GB RAM，Windows 11
 > 实测日期：2026年10月23日 · 脚本 `bench/effort_bench.py`、`bench/effort_quality.py`、`bench/agent_path_bench.py`
 > 前置：[TUNING.md](TUNING.md) 解决的是「262k 能不能跑满」，本文解决的是「跑满之后为什么不跟手」。
+> 文档核对：**2026年11月27日**；当前模型 ID 为 `bonsai2.5-27b`。
 
 ---
 
@@ -26,15 +27,18 @@
 
 与 TUNING.md 的唯一差别是**去掉 `--vision`，加上思考预算**：
 
+日常直接双击 `launch\launch_chat_agent.bat`。需要手动复跑同一配置时，用
+以下 PowerShell 命令：
+
 ```powershell
-build\b1\apps\ninfer-serve.exe artifacts\bonsai2.5-27b-pruned.ninfer ^
-  --host 127.0.0.1 --port 8080 --model-id bonsai2.5-27b ^
-  --max-context 262144 --kv-capacity 262144 --kv-dtype nvfp4 ^
-  --prefill-chunk 8192 --max-concurrency 1 ^
-  --spec mtp --draft-tokens 3 --lm-head-draft ^
-  --device-state-slots 1 --host-state-slots 0 --host-kv-mib 0 ^
-  --max-private-continuations 1 --max-shared-prefixes 0 ^
-  --default-thinking-budget 1024 ^
+build\b1\apps\ninfer-serve.exe artifacts\bonsai2.5-27b-pruned.ninfer `
+  --host 127.0.0.1 --port 8080 --model-id bonsai2.5-27b `
+  --max-context 262144 --kv-capacity 262144 --kv-dtype nvfp4 `
+  --prefill-chunk 8192 --max-concurrency 1 `
+  --spec mtp --draft-tokens 3 --lm-head-draft `
+  --device-state-slots 1 --host-state-slots 0 --host-kv-mib 0 `
+  --max-private-continuations 1 --max-shared-prefixes 0 `
+  --default-thinking-budget 1024 `
   --cors
 ```
 

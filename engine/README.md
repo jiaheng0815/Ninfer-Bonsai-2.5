@@ -6,8 +6,9 @@
 >
 > 本目录另存**改动记录**：`patches/ninfer-bonsai25-port.patch`（相对基树的完整 diff）、
 > `stat.txt`（改动清单）与 Windows 构建脚本 `build_windows.bat`。
-> `engine/` 目录也有同一份源码的 zip（含 `README-BUILD.txt`），供不做 git clone 的场景。
 > 源码镜像：[GitHub](https://github.com/jiaheng0815/Ninfer-Bonsai-2.5) ·
+> 当前快照不含 zip、exe 或 DLL；这些内容需要从本仓源码构建。
+> 文档核对：**2026年11月27日**。
 
 ## 基树
 

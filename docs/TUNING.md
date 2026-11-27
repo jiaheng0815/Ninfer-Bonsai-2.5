@@ -6,20 +6,28 @@
 
 > 对象：`artifacts/bonsai2.5-27b-pruned.ninfer`（7.63 GiB，裁剪词表制品，1119 张量）
 > 机器：RTX 5060 Ti 16 GB（可用 16,311 MiB）+ 32 GB RAM
-> 日期：2026年10月09日首测，2026年10月17日校对 · 原始数据在 `logs/tune/`（脚本见 `bench/`，可复跑）
+> 性能数据：2026年10月09日首测 · 原始数据在 `logs/tune/`（脚本见 `bench/`，可复跑）
+> 文档核对：**2026年11月27日**，命令与模型 ID 已按当前 `v1.0.0.0` 配置更新。
+
+> 历史日志里的模型名可能是 `bonsai2-27b`。那是改名前的日志标签；
+> 当前客户端必须填 `bonsai2.5-27b`。
 
 ---
 
 ## 一、结论：推荐命令
 
+`ninfer-serve.exe` 需要已在 `PATH` 中。没有配置 `PATH` 时，把命令换成
+`build\b1\apps\ninfer-serve.exe`；日常使用也可直接运行
+`launch\launch_windows.bat`。
+
 ```powershell
-build\b1\apps\ninfer-serve.exe artifacts\bonsai2.5-27b-pruned.ninfer ^
-  --host 127.0.0.1 --port 8080 --model-id bonsai2.5-27b ^
-  --max-context 262144 --kv-capacity 262144 --kv-dtype nvfp4 ^
-  --prefill-chunk 8192 --max-concurrency 1 ^
-  --spec mtp --draft-tokens 3 --lm-head-draft ^
-  --device-state-slots 1 --host-state-slots 0 --host-kv-mib 0 ^
-  --max-private-continuations 1 --max-shared-prefixes 0 ^
+ninfer-serve.exe artifacts\bonsai2.5-27b-pruned.ninfer `
+  --host 127.0.0.1 --port 8080 --model-id bonsai2.5-27b `
+  --max-context 262144 --kv-capacity 262144 --kv-dtype nvfp4 `
+  --prefill-chunk 8192 --max-concurrency 1 `
+  --spec mtp --draft-tokens 3 --lm-head-draft `
+  --device-state-slots 1 --host-state-slots 0 --host-kv-mib 0 `
+  --max-private-continuations 1 --max-shared-prefixes 0 `
   --vision --cors
 ```
 

@@ -3,6 +3,10 @@
 把官方 GGUF 打成 NInfer `.ninfer` 制品，并做**词表裁剪**与**逐字节验证**。
 完整流程见 [docs/CONVERSION_GUIDE.md](../docs/CONVERSION_GUIDE.md)。
 
+当前 `v1.0.0.0` 快照只含**源码与文档**：GGUF、`.ninfer`、模型模板、`build/` 和
+本地 `guide/` 参考包都不入库。复现前先准备模板与外部 `pack.py`，并完成
+引擎构建。文档核对：**2026-11-27**。
+
 ## 文件
 
 | 文件 | 作用 |
@@ -48,7 +52,11 @@ python -m pip install -r requirements.txt
 
 > **不在本目录的两类脚本**：
 > - `pack.py`（GGUF → `.ninfer` 打包器）来自魔搭指南 `shensanshu/ninfer-ada-ternary`；
->   未裁剪发布包的 `ninfer-tools/tools` 内有可直接使用的容器库，打包器本体仍需从指南获取。
+>   仓库不附带发布包或 `ninfer-tools`，打包器与容器库都需从指南或本地参考副本获取。
 > - 四件套验证（`check_payload_order / check_signs / check_row_order / check_assembly`）
 >   来自指南的 `tools/verify/`，本机参考副本在 `guide/tools/verify/`（`guide/` 不入库）。
 > 本目录的 `verify/` 只覆盖**词表裁剪**相关的审计与在线验证。
+
+当前默认制品是 `artifacts/bonsai2.5-27b-pruned.ninfer`，模型 ID 为
+`bonsai2.5-27b`。精确大小、SHA-256 和模板来源见
+[artifacts/README.md](../artifacts/README.md)。

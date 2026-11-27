@@ -81,3 +81,8 @@
 | high_school_mathematics | 39.6% | 270 |
 
 （共 57 科）
+
+---
+
+报告核对：**2026-11-27**。结果来自本目录的 `full.jsonl`、
+`summary.json` 与 `make_report.py`；旧日志中的 `bonsai2-27b` 只是历史标签。

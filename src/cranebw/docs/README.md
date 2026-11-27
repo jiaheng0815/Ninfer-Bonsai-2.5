@@ -1,5 +1,12 @@
 # NInfer documentation
 
+> **Vendored upstream reference:** this index documents the NInfer engine and
+> upstream Qwen target packages under `src/cranebw/`. For this repository's
+> supported Bonsai 2.5 product profile, start at the top-level
+> [documentation index](../../../docs/README.md), [project README](../../../README.md),
+> and [usage guide](../../../docs/USAGE.md). Model IDs and performance figures
+> in the upstream files do not override that product contract.
+
 Start with the [project README](../README.md) to build NInfer, download a published artifact, and
 run the CLI or HTTP server.
 

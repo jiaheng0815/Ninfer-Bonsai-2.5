@@ -4,12 +4,12 @@
 > 模型：Ternary Bonsai 2.5 27B（`bonsai2.5-27b`）
 >
 > 源码：[GitHub](https://github.com/jiaheng0815/Ninfer-Bonsai-2.5) ·
-> 文档最后校对：2026年10月17日。
+> 文档最后校对：**2026年11月27日**。
 
-> **两种目录布局**：git 仓里制品在 `artifacts\`、exe 在 `build\b1\apps\`；
-> 完整包里制品在 `models\`、exe 在 `bin\`。下文命令以 git 仓为准，完整包用户把路径换成
-> `models\bonsai2.5-27b-pruned.ninfer` 与 `bin\ninfer-serve.exe` 即可
-> （启动脚本已自动处理，不用改）。
+> **当前快照只含源码与文档**：本仓不跟踪 GGUF、`.ninfer` 制品、模型模板、
+> `build/` 或本地 `guide/`。在已构建的开发工作区里，默认制品在
+> `artifacts\`、exe 在 `build\b1\apps\`；如果以后提供便携包，其布局应把
+> 制品放在 `models\`、exe 放在 `bin\`。下文以当前 git 工作区为准。
 
 ---
 
@@ -17,10 +17,10 @@
 
 | 方式 | 命令 | 说明 |
 |---|---|---|
-| **双击（推荐）** | `launch\launch_windows.bat` | Bonsai 2.5，实测最优的 262k / nvfp4 / MTP 参数 |
+| **双击（推荐）** | `launch\launch_windows.bat` | Bonsai 2.5，实测最优的 262k / nvfp4 / MTP 参数；关闭窗口会停止服务 |
 | 双击 | `launch\launch_chat_agent.bat` | 文本 / 代码 agent 档，关闭视觉换取更多显存余量 |
-| 后台 | `launch\serve_detached.bat [model-id]` | 日志写文件，不开窗口（仅 git 仓）|
-| 停止 | `launch\stop_server.bat` | 并确认显存回落 |
+| 后台 | `launch\serve_detached.bat [model-id]` | 日志写文件，不开窗口 |
+| 停止 | `launch\stop_server.bat` | 停止服务并确认显存回落 |
 | Linux | `launch/launch_linux.sh` | ⚠️ 模板，未实测 |
 
 **客户端 `model` 字段必须与服务端 `--model-id` 一致**（`bonsai2.5-27b`），
@@ -38,7 +38,7 @@
 
 ```powershell
 ninfer-server -m D:\ai-ninfer\artifacts\bonsai2.5-27b-pruned.ninfer -c 262144 -ctk q4_0 -ctv q4_0 --parallel 1
-# 把 D:\ai-ninfer 换成你的仓库根目录（完整包则换成 <解压目录>\models\...）
+# 把 D:\ai-ninfer 换成你的仓库根目录；当前源码快照没有随附模型目录
 ```
 
 `-ctk/-ctv` 映射：`q4_0/q5_0/q5_1/iq4_nl → nvfp4`、`q8_0/q8_1 → int8`、`f16/bf16 → bf16`、`fp8 → fp8`。
@@ -189,10 +189,13 @@ Agent 任务（4–8 轮、1–3 次工具调用）20–25 秒完成。
 
 ## 7. 文件都在哪
 
+下面布局描述当前已配置的开发工作区。`artifacts/`、`build/`、
+`models/`、`logs/` 和 `guide/` 都由 `.gitignore` 排除，不是 clone 后自动存在的内容。
+
 ```
-artifacts\            制品（.ninfer）与裁剪资源（git 仓）
-build\b1\apps\        三个 exe：ninfer / ninfer-serve / ninfer-perplexity（git 仓）
-bin\                  llama.cpp 风格启动器 ninfer-server（git 仓）
+artifacts\            本地制品（.ninfer）与裁剪资源（不入库）
+build\b1\apps\        三个 exe：ninfer / ninfer-serve / ninfer-perplexity（本地构建）
+bin\                  llama.cpp 风格启动器 ninfer-server
 launch\               启动/停止/聊天/PPL 脚本
 conversion\           词表裁剪 / 重建 / 验证工具
 engine\               引擎改动说明与 patch
@@ -202,7 +205,7 @@ logs\                 运行日志与调参数据（bench\ 脚本的默认输出
 src\cranebw\          引擎源码树（第三方 + engine\patches 应用后）
 guide\                魔搭指南原仓（第三方，pack.py / tools\verify；不入库）
 
-完整包布局：bin\（exe+DLL） models\（已裁剪制品） conversion\ launch\ eval\
+便携包预留布局（本版本未发布）：bin\（exe+DLL） models\（已裁剪制品） conversion\ launch\ eval\
           + README.txt / NOTICE.txt / LICENSE-*.txt / SHA256SUMS.txt
 ```
 
@@ -216,4 +219,4 @@ $Repo = 'D:\ai-ninfer'        # 换成你的仓库根目录
   'User')
 ```
 
-完整包用户把路径换成 `<解压目录>\bin` 即可。
+如果以后使用便携包，把路径换成 `<解压目录>\bin` 即可。

@@ -66,6 +66,8 @@ def main():
     for s, (a, n) in sorted(subj.items(), key=lambda kv: -kv[1][0]):
         L.append(f"| {s} | {a*100:.1f}% | {n} |")
     L.append(f"\n（共 {len(subj)} 科）")
+    L.append("\n---\n\n报告核对：**2026-11-27**。结果来自本目录的 `full.jsonl`、")
+    L.append("`summary.json` 与 `make_report.py`；旧日志中的 `bonsai2-27b` 只是历史标签。")
     with open(OUT, "w", encoding="utf-8") as f:
         f.write("\n".join(L) + "\n")
     print(f"报告已写入 {OUT} | micro {micro*100:.2f}% | macro {macro*100:.2f}% | {len(rows)} 题")

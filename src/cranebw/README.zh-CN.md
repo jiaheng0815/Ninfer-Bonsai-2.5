@@ -7,6 +7,11 @@
 > 目标平台是 Ada Lovelace（`sm_89`）下的原生 Linux。
 >
 > **本仓库是衍生作品，不是 NINFER 上游。** 英文 README 里横线以下的部分是上游 README 原文，未作改动。
+>
+> **本项目集成边界：** 这个目录是随仓附带的引擎源码。Bonsai 2.5 的模型 ID、
+> 制品路径、262k 启动参数与当前实测数据，以顶层
+> [项目 README](../../README.md) 和 [部署指南](../../docs/BONSAI25_DEPLOYMENT.md) 为准。
+> 下文性能数字属于上游 Ada 基线，不是 RTX 5060 Ti 的 Blackwell 实测。
 
 ---
 

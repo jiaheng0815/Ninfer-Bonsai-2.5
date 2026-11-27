@@ -2,19 +2,24 @@
 
 Large `.ninfer` files are intentionally excluded from Git.
 
+The current source snapshot is source-only. A fresh clone therefore has no
+artifact files until the conversion steps below are completed. Documentation
+reviewed: **2026-11-27**.
+
 ## Local artifacts
 
 | File | Size | Description |
 |---|---:|---|
-| `bonsai2.5-27b.ninfer` | 8,306,927,628 bytes | Full 248,320-token vocabulary |
-| `bonsai2.5-27b-pruned.ninfer` | 8,191,600,396 bytes | Default 208,030-token vocabulary |
+| `bonsai2.5-27b.ninfer` | 8,306,927,628 bytes | Full 248,320-token vocabulary; SHA-256 `180d8e99d59ba924e8daf2c342fbf70391072f23bdd19b3dfd99c7825c1f3ab9` |
+| `bonsai2.5-27b-pruned.ninfer` | 8,191,600,396 bytes | Default 208,030-token vocabulary; SHA-256 `d18a20b869c77e9adaa8858010f736549e225d4b5f3befd0a904752e0c013ac6` |
 | `pruned/` | about 12 MB | Pruned tokenizer resources and token remap |
 
 Default model ID: `bonsai2.5-27b`
 
-Default artifact SHA-256:
-
-`d18a20b869c77e9adaa8858010f736549e225d4b5f3befd0a904752e0c013ac6`
+The engine source is compiled for the pruned 208,030-token domain. Use the
+pruned artifact with the launchers in this repository. The full-vocabulary
+artifact is retained as conversion input and does not match the default
+compiler-domain binding.
 
 ## Source
 
@@ -27,6 +32,11 @@ Default artifact SHA-256:
 | Quantization | PQ2_0 / 2.125 bits per weight |
 | Architecture | Qwen3.8-27B |
 | Native context | 262,144 tokens |
+| Template source | `wei231/ternary-bonsai-3080-sm86-ninfer`; local path `models/template/model.ninfer` |
+| Template SHA-256 | `83ab6624531c5d92b2df52f0fe18e9ceeafc3dc03a8d63a9fe6a5452a55a55a4` |
+
+The template file and the `guide/tools/pack.py` packer are not tracked by this
+repository. Supply them locally before running the build commands.
 
 ## Build
 

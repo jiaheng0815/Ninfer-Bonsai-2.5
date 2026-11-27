@@ -5,6 +5,9 @@
 > 显存内 embedding / output_head 两张 337 MB 的大表同步缩小。
 >
 > 据我们所知，公开社区里还没有第二家把 NInfer/Bonsai 2.5 的制品做词表裁剪并完成闭环验证。
+>
+> 文档核对：**2026-11-27**。当前快照只含源码与文档，制品与裁剪资源需按本文
+> 在本地生成；当前模型 ID 为 `bonsai2.5-27b`。
 
 ---
 
@@ -142,8 +145,8 @@ python conversion\verify\check_pruned_serving.py --model bonsai2.5-27b
 ```
 
 > 基线制品（`artifacts\bonsai2.5-27b.ninfer`）走完全相同的四步，把文件名换掉即可。
-> 在独立包内运行时，先 `set NINFER_SRC=<包根>\ninfer-tools`（或完整包里的
-> `conversion\ninfer-tools`），让脚本找到 `.ninfer` 容器库。
+> 当前源码快照不含 `ninfer-tools`。如果使用外部分发的容器库，把
+> `NINFER_SRC` 指向包含 `ninfer` Python 包和 `ninfer-tools` 的目录。
 
 > `prune_vocab.py` 末尾会打印 **special token 新 id 表**与 **自我检查**（中英文/代码
 > 往返、以及"应退化"的俄语/日文/emoji 用例），改引擎常数时照它对。

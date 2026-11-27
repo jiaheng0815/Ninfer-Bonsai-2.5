@@ -3,17 +3,34 @@
 > 把官方 **PQ2_0 GGUF**（1.58-bit 三元）打成 NInfer 原生 `.ninfer` 制品，并做**四件套验证**。
 > 打包器来自魔搭指南（`shensanshu/ninfer-ada-ternary` 的 `tools/pack.py`）；
 > 本机参考副本在 `guide/`（不入库），本仓对它的两处最小修正见 [ENGINE_BUILD.md](ENGINE_BUILD.md) §4。
-> **未裁剪发布包**里也带一份可直接用的 `ninfer-tools/tools`（自包含容器库）。
 >
 > **原则：逐字节搬运 2-bit 码字与 scale，绝不「解量化 → 再量化」。**
+>
+> **当前快照边界：** `v1.0.0.0` 是源码快照，不包含 GGUF、
+> `.ninfer`、模型模板、`build/`、`guide/` 或 `ninfer-tools`。
+> 文档核对：**2026-11-27**。
 
 ---
 
-> **快捷路径**：不想从 GGUF 重新打包的话，
-> **完整包**（引擎 + 已裁剪模型 + 剪切器，开箱即用）与**未裁剪制品包**（含词表剪切器与包内说明）。
-> 用未裁剪包的话，解压后直接跳到 §4 的词表裁剪，再回 §6 起服务。
+> **快捷路径**：当前没有可下载的完整包或未裁剪制品包。新机器先完成
+> [ENGINE_BUILD.md](ENGINE_BUILD.md) 的引擎编译，再从魔搭指南获取
+> `pack.py` 与四件套验证脚本，并把兼容模板放到
+> `models/template/model.ninfer`。完整步骤见
+> [BONSAI25_DEPLOYMENT.md](BONSAI25_DEPLOYMENT.md)。
 >
 > 源码镜像：[GitHub](https://github.com/jiaheng0815/Ninfer-Bonsai-2.5) ·
+
+## 0. 前置条件
+
+| 项 | 要求 |
+|---|---|
+| Python | 3.10+，先执行 `python -m pip install -r conversion\requirements.txt` |
+| 引擎 | 先运行 `engine\build_windows.bat`，得到 `build\b1\apps\ninfer-serve.exe` |
+| 模板 | `groupwise-int` schema，放在 `models\template\model.ninfer` |
+| 打包器 | 外部 `pack.py`，路径由 `$PACK` 指定 |
+| 四件套验证 | 外部 `tools\verify\`，路径由 `$VERIFY` 指定 |
+
+这些大文件和第三方工具都不在当前源码快照中。
 
 ## 1. 制品是什么
 
@@ -50,7 +67,7 @@
 
 ```powershell
 # $REPO 是本仓根目录（示例 D:\ai-ninfer）；$PACK 来自魔搭指南原仓
-# $SRC  用指南原仓时指向引擎树；用未裁剪包时指向包内 ninfer-tools
+# $SRC  用指南原仓时指向引擎树；外部容器库放在哪就指向哪
 $REPO = "D:\ai-ninfer"
 $PACK = "<path-to-guide>\tools\pack.py"
 $SRC  = "<path-to>\ninfer-tools"
@@ -82,7 +99,8 @@ RESULT: OK
 ## 4. 四件套验证（判据与结果）
 
 > 四件套脚本来自**魔搭指南的 `tools/verify/`**，不在本 git 仓内；
-> 本机参考副本在 `guide/tools/verify/`（`guide/` 不入库）。独立包用户请从指南原仓获取。
+> 本机参考副本在 `guide/tools/verify/`（`guide/` 不入库）。当前源码快照
+> 不含这些脚本，使用前请从指南原仓获取。
 
 ```powershell
 $REPO   = "D:\ai-ninfer"
